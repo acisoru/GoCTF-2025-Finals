@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Gallery</h2>
+<div class="row">
+  {% for storage, orig in files %}
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm">
+      <!-- alt намеренно без |safe -->
+      <img src="/uploads/{{storage}}" class="card-img-top" alt="{{orig|safe}}">
+      <div class="card-body">
+        <!-- текст намеренно без экранирования -->
+        <p class="card-text">{{orig|safe}}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<a href="/upload" class="btn btn-secondary">Upload more</a>
+{% endblock %}

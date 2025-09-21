@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a2f36"/>
+      <stop offset="100%" stop-color="#161a1f"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.07"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="overlay"/>
+    </filter>
+    <style>
+      .land { fill: #20252d; stroke: #4a5059; stroke-width: 1; opacity: .9; }
+      .city { fill: #f5d06f; }
+      .label { fill: #cbd5cb; font: 12px monospace; }
+      .axis { stroke: rgba(255,255,255,.06); stroke-width: 1; }
+      .front { stroke: #f5d06f; stroke-width: 2; stroke-dasharray: 8 4; filter: drop-shadow(0 0 6px rgba(245,208,111,.5)); }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="100%" height="100%" fill="url(#paper)"/>
+  <!-- A very rough 'continent' -->
+  <path class="land" d="M75,380 L120,310 L160,300 L210,260 L280,240 L330,190 L420,165 L520,150 L560,180 L590,210 L640,220 L690,260 L720,300 L700,340 L660,360 L590,380 L520,410 L460,440 L380,430 L300,420 L220,410 L160,400 z"/>
+  <!-- Cities -->
+  <circle cx="220" cy="410" r="3" class="city"/><text x="228" y="410" class="label">Москва</text>
+  <circle cx="420" cy="165" r="3" class="city"/><text x="428" y="165" class="label">Сталинград</text>
+  <circle cx="520" cy="150" r="3" class="city"/><text x="528" y="150" class="label">Курск</text>
+  <circle cx="690" cy="260" r="3" class="city"/><text x="698" y="260" class="label">Берлин</text>
+  <!-- Front line -->
+  <polyline points="210,400 280,360 350,330 420,300 500,280 590,270 660,260" class="front"/>
+</svg>

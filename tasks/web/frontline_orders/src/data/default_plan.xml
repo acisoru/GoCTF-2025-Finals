@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<operation name="Багратион" date="1941-09-01">
+  <army id="1" title="1-я Стрелковая Дивизия" strength="1000" gear="Винтовка Мосина"/>
+  <army id="2" title="3-й Танковый Корпус" strength="1200" gear="Т-34"/>
+  <frontline>
+    <city name="Москва" morale="86"/>
+    <city name="Сталинград" morale="78"/>
+    <city name="Курск" morale="92"/>
+    <city name="Берлин" morale="??"/>
+  </frontline>
+  <orders>
+    <order time="06:00">Двигаться на запад</order>
+    <order time="07:30">Разведка боем</order>
+    <order time="10:00">Закрепиться на рубеже</order>
+  </orders>
+</operation>

@@ -1,0 +1,13 @@
+name: frontend_orders
+
+services:
+  frontline_orders:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      - FLAG=GOCTF{FRONT_OPERATIONS_XSLT_DOC}
+      - WORKERS=2
+    ports:
+      - "3355:8000"
+    restart: unless-stopped

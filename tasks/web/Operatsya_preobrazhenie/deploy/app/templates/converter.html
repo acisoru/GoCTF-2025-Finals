@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOCUMENT CONVERTER - DOCUMENT CONVERTER 1985</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ff00;
+            --secondary-color: #ff00ff;
+            --accent-color: #ffff00;
+            --text-dark: #000000;
+            --text-light: #808080;
+            --bg-dark: #000000;
+            --bg-light: #c0c0c0;
+            --border-color: #808080;
+            --success-color: #00ff00;
+            --error-color: #ff0000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', monospace;
+            background: var(--bg-dark);
+            margin: 0;
+            padding: 20px;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+
+        .retro-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .retro-header {
+            background: var(--bg-light);
+            border: 4px solid var(--border-color);
+            border-style: outset;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .retro-title {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin: 0;
+            text-shadow: 2px 2px 0px var(--border-color);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.7; }
+        }
+
+        .retro-subtitle {
+            font-size: 0.6rem;
+            color: var(--text-dark);
+            margin: 10px 0 0 0;
+        }
+
+        .retro-nav {
+            background: var(--bg-light);
+            border: 4px solid var(--border-color);
+            border-style: outset;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .retro-nav-title {
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        .retro-nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .retro-nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.5rem;
+            padding: 5px 10px;
+            border: 2px solid var(--border-color);
+            border-style: outset;
+            background: var(--bg-light);
+        }
+
+        .retro-nav-link:hover {
+            border-style: inset;
+            background: #a0a0a0;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .retro-main-screen {
+            background: var(--bg-dark);
+            border: 4px solid var(--border-color);
+            border-style: inset;
+            padding: 30px;
+            margin: 20px 0;
+            min-height: 500px;
+        }
+
+        .retro-text {
+            color: var(--primary-color);
+            font-size: 0.7rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .retro-prompt {
+            color: var(--accent-color);
+        }
+
+        .retro-converter-panel {
+            background: var(--bg-light);
+            border: 4px solid var(--border-color);
+            border-style: inset;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .retro-form-group {
+            margin-bottom: 20px;
+        }
+
+        .retro-form-label {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: block;
+            font-size: 0.6rem;
+        }
+
+        .retro-file-input {
+            border: 2px solid var(--border-color);
+            border-style: inset;
+            padding: 10px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            width: 100%;
+        }
+
+        .retro-file-input:focus {
+            border-color: var(--accent-color);
+            background: var(--bg-light);
+            outline: none;
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+
+        .retro-btn {
+            background: var(--primary-color);
+            border: 2px solid var(--border-color);
+            border-style: outset;
+            padding: 15px 25px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            color: var(--bg-dark);
+            cursor: pointer;
+            transition: all 0.1s ease;
+            margin-right: 10px;
+        }
+
+        .retro-btn:hover {
+            border-style: inset;
+            background: #00cc00;
+            color: var(--bg-dark);
+        }
+
+        .retro-btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .retro-btn-secondary:hover {
+            background: #a0a0a0;
+            color: var(--text-dark);
+        }
+
+        .retro-alert {
+            border: 2px solid var(--border-color);
+            border-style: inset;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 0.5rem;
+            background: var(--bg-light);
+        }
+
+        .retro-alert-success {
+            color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .retro-alert-error {
+            color: var(--error-color);
+            border-color: var(--error-color);
+        }
+
+        .retro-file-list {
+            background: var(--bg-dark);
+            border: 2px solid var(--border-color);
+            border-style: inset;
+            padding: 15px;
+            margin: 20px 0;
+            min-height: 100px;
+        }
+
+        .retro-file-item {
+            color: var(--primary-color);
+            font-size: 0.5rem;
+            margin-bottom: 5px;
+            padding: 5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .retro-spinner {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .retro-ascii {
+            font-family: monospace;
+            font-size: 0.4rem;
+            color: var(--primary-color);
+            white-space: pre;
+            line-height: 1;
+            margin: 20px 0;
+        }
+
+        .retro-status {
+            color: var(--accent-color);
+            font-size: 0.5rem;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .retro-title {
+                font-size: 1rem;
+            }
+            
+            .retro-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="retro-container">
+        <nav class="retro-nav">
+            <h1 class="retro-nav-title">DOCUMENT CONVERTER 1985</h1>
+            <div class="retro-nav-links">
+                <a href="/converter" class="retro-nav-link">CONVERTER</a>
+                <a href="/logout" class="retro-nav-link">LOGOUT</a>
+            </div>
+        </nav>
+
+        <div class="retro-header">
+            <h1 class="retro-title">IMAGE CONVERSION SYSTEM</h1>
+            <p class="retro-subtitle">IMAGEMAGICK CONVERTER</p>
+        </div>
+
+        <div class="retro-main-screen">
+            <div class="retro-text">
+                <span class="retro-prompt">C:\CONVERTER\></span> IMAGE CONVERSION SYSTEM LOADED<br><br>
+                
+                <span class="retro-prompt">C:\CONVERTER\></span> SUPPORTED FORMATS:<br>
+                <span class="retro-prompt">C:\CONVERTER\></span> - INPUT: .JPG, .JPEG, .PNG, .GIF, .BMP, .TIFF, .WEBP<br>
+                <span class="retro-prompt">C:\CONVERTER\></span> - OUTPUT: .JPG, .PNG<br>
+                <span class="retro-prompt">C:\CONVERTER\></span> - ENGINE: IMAGEMAGICK<br><br>
+                
+                <span class="retro-prompt">C:\CONVERTER\></span> SYSTEM STATUS: READY<br>
+                <span class="retro-prompt">C:\CONVERTER\></span> MEMORY: 640KB AVAILABLE<br>
+                <span class="retro-prompt">C:\CONVERTER\></span> PROCESSOR: 8086 COMPATIBLE<br><br>
+                
+                <div class="retro-ascii">
+    ██╗███╗   ███╗ █████╗  ██████╗ ███████╗    ██████╗ ██████╗ ███╗   ██╗██╗   ██╗███████╗██████╗ ████████╗███████╗██████╗ 
+    ██║████╗ ████║██╔══██╗██╔════╝ ██╔════╝   ██╔════╝██╔═══██╗████╗  ██║██║   ██║██╔════╝██╔══██╗╚══██╔══╝██╔════╝██╔══██╗
+    ██║██╔████╔██║███████║██║  ███╗█████╗     ██║     ██║   ██║██╔██╗ ██║██║   ██║█████╗  ██████╔╝   ██║   █████╗  ██████╔╝
+    ██║██║╚██╔╝██║██╔══██║██║   ██║██╔══╝     ██║     ██║   ██║██║╚██╗██║╚██╗ ██╔╝██╔══╝  ██╔══██╗   ██║   ██╔══╝  ██╔══██╗
+    ██║██║ ╚═╝ ██║██║  ██║╚██████╔╝███████╗   ╚██████╗╚██████╔╝██║ ╚████║ ╚████╔╝ ███████╗██║  ██║   ██║   ███████╗██║  ██║
+    ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝    ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝  ╚═══╝  ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
+                </div>
+            </div>
+
+            <div class="retro-converter-panel">
+                <h3 style="color: var(--text-dark); font-size: 0.7rem; margin-bottom: 20px;">IMAGE CONVERSION PANEL</h3>
+                
+                <div id="alert-container"></div>
+                
+                <form id="converter-form" enctype="multipart/form-data">
+                    <div class="retro-form-group">
+                        <label for="file-input" class="retro-form-label">SELECT IMAGE TO CONVERT:</label>
+                        <input type="file" id="file-input" name="file" class="retro-file-input" 
+                               accept=".jpg,.jpeg,.png,.gif,.bmp,.tiff,.webp" required>
+                    </div>
+                    
+                    <div class="retro-form-group">
+                        <label for="output-format" class="retro-form-label">OUTPUT FORMAT:</label>
+                        <select id="output-format" class="retro-file-input" style="margin-bottom: 10px;">
+                            <option value="auto">AUTO DETECT</option>
+                            <option value="jpg">JPG</option>
+                            <option value="png">PNG</option>
+                        </select>
+                    </div>
+                    
+                    <div class="retro-form-group">
+                        <button type="submit" class="retro-btn" id="convert-btn">
+                            <span id="convert-text">CONVERT IMAGE</span>
+                            <span id="convert-spinner" class="retro-spinner" style="display: none;"></span>
+                        </button>
+                        <button type="button" class="retro-btn retro-btn-secondary" onclick="clearFiles()">
+                            CLEAR
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="retro-status" id="status-display">
+                    READY FOR IMAGE UPLOAD
+                </div>
+            </div>
+
+            <div class="retro-file-list">
+                <h4 style="color: var(--primary-color); font-size: 0.6rem; margin-bottom: 10px;">UPLOADED IMAGES:</h4>
+                <div id="file-list">
+                    <div class="retro-file-item">NO IMAGES UPLOADED</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFiles = [];
+
+        document.getElementById('converter-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const fileInput = document.getElementById('file-input');
+            const convertBtn = document.getElementById('convert-btn');
+            const convertText = document.getElementById('convert-text');
+            const convertSpinner = document.getElementById('convert-spinner');
+            const alertContainer = document.getElementById('alert-container');
+            const statusDisplay = document.getElementById('status-display');
+            
+            if (!fileInput.files[0]) {
+                alertContainer.innerHTML = `
+                    <div class="retro-alert retro-alert-error">
+                        NO FILE SELECTED
+                    </div>
+                `;
+                return;
+            }
+            
+            convertBtn.disabled = true;
+            convertText.style.display = 'none';
+            convertSpinner.style.display = 'inline-block';
+            statusDisplay.textContent = 'CONVERTING FILE...';
+            
+            alertContainer.innerHTML = '';
+            
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            formData.append('output_format', document.getElementById('output-format').value);
+            
+            try {
+                const response = await fetch('/convert', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    
+                    const outputFormat = document.getElementById('output-format').value;
+                    const originalName = fileInput.files[0].name.replace(/\.[^/.]+$/, '');
+                    let outputExtension = '.pdf';
+                    
+                    if (outputFormat === 'jpg') {
+                        outputExtension = '.jpg';
+                    } else if (outputFormat === 'png') {
+                        outputExtension = '.png';
+                    } else if (outputFormat === 'auto') {
+                        const fileName = fileInput.files[0].name.toLowerCase();
+                        if (fileName.match(/\.(png|gif|bmp|tiff)$/)) {
+                            outputExtension = '.png'; 
+                        } else {
+                            outputExtension = '.jpg';
+                        }
+                    }
+                    
+                    a.download = originalName + outputExtension;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    alertContainer.innerHTML = `
+                        <div class="retro-alert retro-alert-success">
+                            CONVERSION SUCCESSFUL! FILE DOWNLOADED
+                        </div>
+                    `;
+                    
+                    statusDisplay.textContent = 'CONVERSION COMPLETED';
+                    
+                    uploadedFiles.push({
+                        name: fileInput.files[0].name,
+                        size: fileInput.files[0].size,
+                        date: new Date().toLocaleString()
+                    });
+                    updateFileList();
+                    
+                } else {
+                    const result = await response.json();
+                    alertContainer.innerHTML = `
+                        <div class="retro-alert retro-alert-error">
+                            CONVERSION ERROR: ${result.detail || 'UNKNOWN ERROR'}
+                        </div>
+                    `;
+                    statusDisplay.textContent = 'CONVERSION FAILED';
+                }
+            } catch (error) {
+                alertContainer.innerHTML = `
+                    <div class="retro-alert retro-alert-error">
+                        NETWORK ERROR: ${error.message}
+                    </div>
+                `;
+                statusDisplay.textContent = 'NETWORK ERROR';
+            } finally {
+                convertBtn.disabled = false;
+                convertText.style.display = 'inline';
+                convertSpinner.style.display = 'none';
+            }
+        });
+        
+        function updateFileList() {
+            const fileList = document.getElementById('file-list');
+            if (uploadedFiles.length === 0) {
+                fileList.innerHTML = '<div class="retro-file-item">NO IMAGES UPLOADED</div>';
+            } else {
+                fileList.innerHTML = uploadedFiles.map(file => 
+                    `<div class="retro-file-item">${file.name} (${(file.size / 1024).toFixed(1)}KB) - ${file.date}</div>`
+                ).join('');
+            }
+        }
+        
+        function clearFiles() {
+            document.getElementById('file-input').value = '';
+            uploadedFiles = [];
+            updateFileList();
+            document.getElementById('alert-container').innerHTML = '';
+            document.getElementById('status-display').textContent = 'READY FOR IMAGE UPLOAD';
+        }
+        
+        document.getElementById('file-input').addEventListener('change', function() {
+            const statusDisplay = document.getElementById('status-display');
+            if (this.files[0]) {
+                statusDisplay.textContent = `IMAGE SELECTED: ${this.files[0].name}`;
+            } else {
+                statusDisplay.textContent = 'READY FOR IMAGE UPLOAD';
+            }
+        });
+    </script>
+</body>
+</html>

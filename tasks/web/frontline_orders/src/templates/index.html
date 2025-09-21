@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1 class="glitch" data-text="ФРОНТОВАЯ ОПЕРАЦИЯ">ФРОНТОВАЯ ОПЕРАЦИЯ</h1>
+  <p class="subtitle">
+    Ваш код — это штык. Ваш интеллект — это стратегия. Ваша победа — это история.
+  </p>
+</section>
+
+<section class="panel">
+  <div class="map-wrap">
+    <img class="map" src="{{ url_for('static', filename='img/map.svg') }}" alt="Карта фронта">
+    <div class="frontline" id="frontline"></div>
+    <div class="ticker" id="ticker">Приказы штаба загружаются...</div>
+  </div>
+  <div class="form-wrap">
+    <h2>Телеперфоратор</h2>
+    <p>Загрузите оперативный план (XML) и тему визуализации (XSL). Мы соберём фронтовую сводку.</p>
+    <form id="uploader" action="/render" method="post" enctype="multipart/form-data" target="_blank">
+      <div class="field">
+        <label for="plan">План операции (XML)</label>
+        <input type="file" id="plan" name="plan" accept=".xml">
+      </div>
+      <div class="field">
+        <label for="skin">Тема оформления (XSL)</label>
+        <input type="file" id="skin" name="skin" accept=".xsl,.xslt">
+      </div>
+      <div class="actions">
+        <button type="submit">Визуализировать</button>
+        <a class="ghost" href="{{ url_for('static', filename='downloads/sample_plan.xml') }}" download>Скачать пример плана</a>
+        <a class="ghost" href="{{ url_for('static', filename='downloads/sample_theme.xsl') }}" download>Скачать базовую тему</a>
+      </div>
+      <p class="hint">Профессиональный совет связиста: визуализация — это не только краски. Иногда провод тянется дальше, чем кажется.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

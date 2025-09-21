@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAGE CONVERTER 1985 - RETRO COMPUTING SYSTEM</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00ff00;
+            --secondary-color: #ff00ff;
+            --accent-color: #ffff00;
+            --text-dark: #000000;
+            --text-light: #808080;
+            --bg-dark: #000000;
+            --bg-light: #c0c0c0;
+            --border-color: #808080;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', monospace;
+            line-height: 1.4;
+            color: var(--primary-color);
+            background: var(--bg-dark);
+            margin: 0;
+            padding: 0;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+
+        .retro-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .retro-header {
+            background: var(--bg-light);
+            border: 4px solid var(--border-color);
+            border-style: outset;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .retro-title {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin: 0;
+            text-shadow: 2px 2px 0px var(--border-color);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.7; }
+        }
+
+        .retro-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            margin: 10px 0 0 0;
+        }
+
+        .retro-screen {
+            background: var(--bg-dark);
+            border: 4px solid var(--border-color);
+            border-style: inset;
+            padding: 30px;
+            margin: 20px 0;
+            min-height: 400px;
+        }
+
+        .retro-text {
+            color: var(--primary-color);
+            font-size: 0.7rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .retro-prompt {
+            color: var(--accent-color);
+        }
+
+        .retro-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .retro-btn {
+            background: var(--bg-light);
+            border: 4px solid var(--border-color);
+            border-style: outset;
+            padding: 15px 25px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.1s ease;
+        }
+
+        .retro-btn:hover {
+            border-style: inset;
+            background: #a0a0a0;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .retro-btn:active {
+            border-style: inset;
+            background: #808080;
+        }
+
+        .retro-btn-primary {
+            background: var(--primary-color);
+            color: var(--bg-dark);
+        }
+
+        .retro-btn-primary:hover {
+            background: #00cc00;
+            color: var(--bg-dark);
+        }
+
+        .retro-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .retro-feature {
+            background: var(--bg-light);
+            border: 4px solid var(--border-color);
+            border-style: inset;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .retro-feature-title {
+            color: var(--text-dark);
+            font-size: 0.7rem;
+            margin-bottom: 15px;
+        }
+
+        .retro-feature-desc {
+            color: var(--text-dark);
+            font-size: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .retro-footer {
+            background: var(--bg-light);
+            border: 4px solid var(--border-color);
+            border-style: outset;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .retro-footer-text {
+            color: var(--text-dark);
+            font-size: 0.5rem;
+            margin: 0;
+        }
+
+        .retro-nav {
+            background: var(--bg-light);
+            border: 4px solid var(--border-color);
+            border-style: outset;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .retro-nav-title {
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        .retro-nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .retro-nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.5rem;
+            padding: 5px 10px;
+            border: 2px solid var(--border-color);
+            border-style: outset;
+            background: var(--bg-light);
+        }
+
+        .retro-nav-link:hover {
+            border-style: inset;
+            background: #a0a0a0;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .retro-ascii {
+            font-family: monospace;
+            font-size: 0.4rem;
+            color: var(--primary-color);
+            white-space: pre;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .retro-title {
+                font-size: 1.2rem;
+            }
+            
+            .retro-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .retro-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .retro-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!--     
+  ██████████████  ██    ██████  ██    ██        ██    ██████████████
+  ██          ██    ████████████      ████            ██          ██
+  ██  ██████  ██      ██  ██  ████████████  ██  ██    ██  ██████  ██
+  ██  ██████  ██  ████  ████      ████      ████      ██  ██████  ██
+  ██  ██████  ██  ████            ████  ██  ████      ██  ██████  ██
+  ██          ██  ██████  ██    ██  ██    ██████████  ██          ██
+  ██████████████  ██  ██  ██  ██  ██  ██  ██  ██  ██  ██████████████
+                  ██    ██    ██    ██████████    ██
+  ██      ██  ██████  ██  ██    ██  ██    ████████  ██████████    ██
+    ██      ██  ██    ████      ████████    ██████  ██      ████  ██
+  ██  ██  ██████████        ██████    ██        ██  ██      ██  ██
+      ██  ██    ██    ██  ████    ██    ████  ██  ██████
+  ██  ████    ██  ██  ██  ████    ██          ██████  ████  ██    ██
+  ██  ████████  ██    ████    ██    ████████      ████  ██    ██
+      ██  ██████      ██████  ████  ████  ████  ████████  ██    ██
+  ██████████    ██    ████  ████████████    ██  ██  ██████
+  ████  ████████  ████    ██        ████████████  ██  ██  ████  ██
+  ████    ████  ████████        ████  ██  ██  ██████        ██████
+  ██  ██████  ████    ██  ████  ██████    ████████████  ██  ██  ██
+    ████  ██    ██    ██  ████  ██  ████  ████    ████████      ██
+  ██  ██    ██████  ██  ██  ████      ██████          ████████
+  ██    ██  ██            ██      ████  ██    ██      ██    ██████
+          ████████      ████  ██  ██  ████  ██  ██████        ████
+        ██████  ████  ██    ██      ████████████    ████  ████  ████
+  ██████  ██  ████    ████  ██████████    ██████  ████████████  ██
+                  ██  ████  ██████████      ████████      ██  ██
+  ██████████████  ██████      ████    ██          ██  ██  ████
+  ██          ██        ██    ██████    ██    ██  ██      ██      ██
+  ██  ██████  ██  ██    ████████  ██    ██    ██  ████████████    ██
+  ██  ██████  ██    ████  ████        ██████    ██    ████████████
+  ██  ██████  ██    ██    ██  ████    ██  ████      ██████████
+  ██          ██        ██████  ████████    ██  ████  ██
+  ██████████████  ██  ██            ██  ████████████████    ██    ██
+  -->
+
+    <div class="retro-container">
+        <nav class="retro-nav">
+            <h1 class="retro-nav-title">IMAGE CONVERTER 1985</h1>
+            <div class="retro-nav-links">
+                <a href="/login" class="retro-nav-link">LOGIN</a>
+            </div>
+        </nav>
+
+        <div class="retro-header">
+            <h1 class="retro-title">IMAGE CONVERTER SYSTEM</h1>
+            <p class="retro-subtitle">RETRO COMPUTING PLATFORM v1.0</p>
+        </div>
+
+        <div class="retro-screen">
+            <div class="retro-text">
+                <span class="retro-prompt">C:\></span> WELCOME TO IMAGE CONVERTER 1985<br><br>
+                
+                <span class="retro-prompt">C:\></span> SYSTEM INITIALIZED...<br>
+                <span class="retro-prompt">C:\></span> LOADING RETRO INTERFACE...<br>
+                <span class="retro-prompt">C:\></span> READY FOR IMAGE PROCESSING<br><br>
+                
+                <span class="retro-prompt">C:\></span> AVAILABLE COMMANDS:<br>
+                <span class="retro-prompt">C:\></span> - CONVERT IMAGES TO JPG/PNG<br>
+                <span class="retro-prompt">C:\></span> - SUPPORT: JPG, PNG, GIF, BMP, TIFF, WEBP<br>
+                <span class="retro-prompt">C:\></span> - ENGINE: V8<br>
+                <span class="retro-prompt">C:\></span> - SWAG ALL IN<br><br>
+                
+                <span class="retro-prompt">C:\></span> SYSTEM STATUS: ONLINE<br>
+                <span class="retro-prompt">C:\></span> MEMORY: 640KB AVAILABLE<br>
+                <span class="retro-prompt">C:\></span> PROCESSOR: 8086 COMPATIBLE<br><br>
+                
+                <div class="retro-ascii">
+    ██████╗  ██████╗  ██████╗██╗   ██╗███╗   ███╗███████╗███╗   ██╗████████╗
+    ██╔══██╗██╔═══██╗██╔════╝██║   ██║████╗ ████║██╔════╝████╗  ██║╚══██╔══╝
+    ██║  ██║██║   ██║██║     ██║   ██║██╔████╔██║█████╗  ██╔██╗ ██║   ██║   
+    ██║  ██║██║   ██║██║     ██║   ██║██║╚██╔╝██║██╔══╝  ██║╚██╗██║   ██║   
+    ██████╔╝╚██████╔╝╚██████╗╚██████╔╝██║ ╚═╝ ██║███████╗██║ ╚████║   ██║   
+    ╚═════╝  ╚═════╝  ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝   
+                </div>
+            </div>
+        </div>
+
+        <div class="retro-buttons">
+            <a href="/login" class="retro-btn retro-btn-primary">START SYSTEM</a>
+        </div>
+
+        <div class="retro-features">
+            <div class="retro-feature">
+                <h3 class="retro-feature-title">IMAGE CONVERTER</h3>
+                <p class="retro-feature-desc">
+                    CONVERT JPG, PNG, GIF, BMP, TIFF, WEBP TO JPG/PNG WITH RETRO STYLE INTERFACE
+                </p>
+            </div>
+            <div class="retro-feature">
+                <h3 class="retro-feature-title">V8 ENGINE</h3>
+                <p class="retro-feature-desc">
+                    POWERED BY V8 FOR HIGH QUALITY IMAGE PROCESSING WITH 1980S AESTHETICS
+                </p>
+            </div>
+            <div class="retro-feature">
+                <h3 class="retro-feature-title">AUTO FORMAT DETECTION</h3>
+                <p class="retro-feature-desc">
+                    INTELLIGENT FORMAT SELECTION WITH COMMAND LINE EFFICIENCY
+                </p>
+            </div>
+        </div>
+
+        <div class="retro-footer">
+            <p class="retro-footer-text">
+                IMAGE CONVERTER 1985 - RETRO COMPUTING SYSTEM<br>
+                COPYRIGHT (C) 1985 GOCFT. ALL RIGHTS RESERVED.<br>
+                SYSTEM BY MAXTHEYOUNG - VERSION 1.0
+            </p>
+        </div>
+    </div>
+</body>
+</html>

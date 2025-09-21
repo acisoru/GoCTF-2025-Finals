@@ -1,0 +1,8 @@
+name: photoattack
+
+services:
+  web:
+    build: .
+    ports:
+      - 8190:8190
+    restart: always

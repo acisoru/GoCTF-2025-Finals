@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя галерея - ImageGallery</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --success-color: #48bb78;
+            --error-color: #f56565;
+            --warning-color: #f6ad55;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: white !important;
+            transform: translateY(-1px);
+        }
+
+        .main-content {
+            padding: 2rem 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            position: relative;
+            z-index: 2;
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            position: relative;
+            z-index: 2;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .upload-section h3 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .upload-section h3 i {
+            margin-right: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .file-upload-area {
+            border: 3px dashed #e2e8f0;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--accent-color);
+            background: rgba(240, 147, 251, 0.1);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .gallery-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .gallery-section h3 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .gallery-section h3 i {
+            margin-right: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            border: none;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover .image-preview {
+            transform: scale(1.05);
+        }
+
+        .image-info {
+            padding: 1.5rem;
+        }
+
+        .image-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .image-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .image-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-download {
+            background: linear-gradient(45deg, var(--success-color), #38a169);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+        }
+
+        .btn-delete {
+            background: linear-gradient(45deg, var(--error-color), #e53e3e);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 101, 101, 0.3);
+        }
+
+        .empty-gallery {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-gallery i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-gallery h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .alert-error {
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--error-color);
+            border-left: 4px solid var(--error-color);
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 1.5rem;
+            }
+            
+            .upload-section,
+            .gallery-section {
+                padding: 1.5rem;
+            }
+            
+            .file-upload-area {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-images me-2"></i>ImageGallery
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="nav-link">
+                    <i class="fas fa-user me-2"></i>Добро пожаловать, {{ current_user.username }}
+                </span>
+                <a class="nav-link" href="/logout">
+                    <i class="fas fa-sign-out-alt me-2"></i>Выйти
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <!-- Заголовок страницы -->
+            <div class="page-header">
+                <h1><i class="fas fa-images me-2"></i>Моя галерея изображений</h1>
+                <p>Загружайте, просматривайте и управляйте вашими изображениями</p>
+            </div>
+
+            <!-- Секция загрузки -->
+            <div class="upload-section">
+                <h3><i class="fas fa-cloud-upload-alt"></i>Загрузить новое изображение</h3>
+                
+                <div id="alert-container"></div>
+                
+                <form id="upload-form" enctype="multipart/form-data">
+                    <div class="file-upload-area" id="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">Перетащите изображение сюда или нажмите для выбора</div>
+                        <div class="upload-hint">Поддерживаются форматы: JPG, PNG, GIF, BMP. Максимум 10MB</div>
+                        <input type="file" id="image_file" name="image_file" class="file-input" accept="image/*" required>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <button type="submit" class="upload-btn" id="upload-btn">
+                            <span id="upload-text">Загрузить изображение</span>
+                            <span id="upload-spinner" class="spinner" style="display: none;"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Секция галереи -->
+            <div class="gallery-section">
+                <h3><i class="fas fa-th-large"></i>Мои изображения</h3>
+                
+                {% if images %}
+                <div class="row g-4" id="image-gallery">
+                    {% for image in images %}
+                    <div class="col-md-4 col-lg-3">
+                        <div class="image-card">
+                                                         <img src="/static/uploads/{{ image.id }}" class="image-preview" alt="Uploaded image">
+                            <div class="image-info">
+                                <div class="image-title">{{ image.original_name }}</div>
+                                <div class="image-date">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    {{ image.upload_date.strftime('%d.%m.%Y %H:%M') }}
+                                </div>
+                                <div class="image-actions">
+                                    <button class="btn btn-download" onclick="downloadImage('{{ image.id }}', '{{ image.original_name }}')">
+                                        <i class="fas fa-download me-1"></i>Скачать
+                                    </button>
+                                    <button class="btn btn-delete" onclick="deleteImage('{{ image.id }}')">
+                                        <i class="fas fa-trash me-1"></i>Удалить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-gallery">
+                    <i class="fas fa-images"></i>
+                    <h4>Галерея пуста</h4>
+                    <p>Загрузите первое изображение, чтобы начать создавать свою галерею</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Drag and Drop функциональность
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('image_file');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                handleFileSelect();
+            }
+        });
+
+        fileInput.addEventListener('change', handleFileSelect);
+
+        function handleFileSelect() {
+            const file = fileInput.files[0];
+            if (file) {
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">
+                        <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+                    </div>
+                    <div class="upload-text">Выбран файл: ${file.name}</div>
+                    <div class="upload-hint">Размер: ${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                `;
+            }
+        }
+
+        // Обработка загрузки
+        document.getElementById('upload-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const uploadBtn = document.getElementById('upload-btn');
+            const uploadText = document.getElementById('upload-text');
+            const uploadSpinner = document.getElementById('upload-spinner');
+            const alertContainer = document.getElementById('alert-container');
+            
+            if (!fileInput.files[0]) {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle me-2"></i>Пожалуйста, выберите файл
+                    </div>
+                `;
+                return;
+            }
+
+            const file = fileInput.files[0];
+            console.log('Uploading file:', {
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                lastModified: file.lastModified
+            });
+
+            // Показываем спиннер
+            uploadBtn.classList.add('loading');
+            uploadText.style.display = 'none';
+            uploadSpinner.style.display = 'inline-block';
+            
+            // Очищаем предыдущие алерты
+            alertContainer.innerHTML = '';
+
+            try {
+                const formData = new FormData();
+                formData.append('image_file', file);
+                
+                console.log('FormData created, sending request...');
+                
+                const response = await fetch('/gallery', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                console.log('Response received:', {
+                    status: response.status,
+                    statusText: response.statusText,
+                    ok: response.ok
+                });
+
+                if (response.ok) {
+                    alertContainer.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>Изображение успешно загружено!
+                        </div>
+                    `;
+                    
+                    // Сбрасываем форму
+                    this.reset();
+                    uploadArea.innerHTML = `
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">Перетащите изображение сюда или нажмите для выбора</div>
+                        <div class="upload-hint">Поддерживаются форматы: JPG, PNG, GIF, BMP. Максимум 10MB</div>
+                    `;
+                    
+                    // Перезагружаем страницу через 2 секунды
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    let errorMessage = 'Неизвестная ошибка';
+                    try {
+                        const error = await response.json();
+                        errorMessage = error.detail || error.message || 'Ошибка загрузки';
+                        console.log('Error response:', error);
+                    } catch (parseError) {
+                        errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+                        console.log('Parse error:', parseError);
+                    }
+                    
+                    alertContainer.innerHTML = `
+                        <div class="alert alert-error">
+                            <i class="fas fa-exclamation-circle me-2"></i>Ошибка загрузки: ${errorMessage}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Network error:', error);
+                alertContainer.innerHTML = `
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle me-2"></i>Ошибка сети: ${error.message}
+                    </div>
+                `;
+            } finally {
+                // Убираем спиннер
+                uploadBtn.classList.remove('loading');
+                uploadText.style.display = 'inline';
+                uploadSpinner.style.display = 'none';
+            }
+        });
+
+        // Удаление изображения
+        async function deleteImage(imageId) {
+            if (!confirm('Вы уверены, что хотите удалить это изображение?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/delete-image/${imageId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    // Показываем уведомление
+                    const alertContainer = document.getElementById('alert-container');
+                    alertContainer.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>Изображение удалено!
+                        </div>
+                    `;
+                    
+                    // Перезагружаем страницу через 1 секунду
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1000);
+                } else {
+                    const error = await response.json();
+                    alert('Ошибка удаления: ' + error.detail);
+                }
+            } catch (error) {
+                alert('Ошибка удаления: ' + error.message);
+            }
+        }
+
+        // Скачивание изображения через API
+        async function downloadImage(imageId, originalName) {
+            try {
+                console.log(`Downloading image ${imageId}: ${originalName}`);
+                
+                // Показываем индикатор загрузки
+                const downloadBtn = event.target.closest('.btn-download');
+                const originalText = downloadBtn.innerHTML;
+                downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Скачивание...';
+                downloadBtn.disabled = true;
+                
+                const response = await fetch(`/download-image/${imageId}`, {
+                    method: 'GET'
+                });
+
+                if (response.ok) {
+                    // Получаем blob из ответа
+                    const blob = await response.blob();
+                    
+                    // Создаем ссылку для скачивания
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = originalName;
+                    
+                    // Добавляем ссылку в DOM и кликаем по ней
+                    document.body.appendChild(a);
+                    a.click();
+                    
+                    // Очищаем
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    console.log('Download completed successfully');
+                } else {
+                    let errorMessage = 'Неизвестная ошибка';
+                    try {
+                        const error = await response.json();
+                        errorMessage = error.detail || error.message || 'Ошибка скачивания';
+                    } catch (parseError) {
+                        errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+                    }
+                    
+                    console.error('Download error:', errorMessage);
+                    alert('Ошибка скачивания: ' + errorMessage);
+                }
+            } catch (error) {
+                console.error('Download network error:', error);
+                alert('Ошибка сети при скачивании: ' + error.message);
+            } finally {
+                // Восстанавливаем кнопку
+                const downloadBtn = event.target.closest('.btn-download');
+                downloadBtn.innerHTML = '<i class="fas fa-download me-1"></i>Скачать';
+                downloadBtn.disabled = false;
+            }
+        }
+
+
+    </script>
+</body>
+</html>

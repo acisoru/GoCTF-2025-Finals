@@ -1,0 +1,20 @@
+name: voentorg
+
+services:
+  app:
+    build: ./challenge
+    ports:
+      - "18561:1337"
+    environment:
+      - TELEGRAM_BOT_TOKEN=8173746415:AAFF7L5CamAMd1eDLHqNYzAhAw28_7loJdc
+      - BOT_PORT=3345
+    privileged: true
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    restart: unless-stopped
+    container_name: voentorg-web
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: 1

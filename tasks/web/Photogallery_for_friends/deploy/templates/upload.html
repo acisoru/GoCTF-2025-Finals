@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Upload new file</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3">
+    <input class="form-control" type="file" name="file" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Upload</button>
+  <a class="btn btn-secondary" href="{{ url_for('gallery') }}">Back to gallery</a>
+</form>
+{% endblock %}

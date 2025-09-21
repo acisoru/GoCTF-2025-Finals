@@ -1,0 +1,31 @@
+name: preobrazhenie
+
+services:
+  web:
+    build: .
+    restart: always
+    networks:
+      hackernet:
+        ipv4_address: 192.168.88.10
+
+  nginx:
+    image: nginx:stable-alpine3.21-perl
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./app/static:/app/static
+      - ./ggit:/app/.git
+    ports:
+      - 8200:8888
+    depends_on:
+      - web
+    restart: always
+    networks:
+      hackernet:
+        ipv4_address: 192.168.88.11
+
+networks:
+  hackernet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.88.0/24
